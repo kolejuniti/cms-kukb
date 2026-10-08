@@ -13,7 +13,7 @@ use Carbon\Carbon;
         <meta name="description" content="">
         <meta name="author" content="">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>Surat Peringatan Pelajar Tidak Hadir Ke Kelas</title>
+        <title>Pelepasan Mini Transkrip</title>
         <!-- Vendors Style-->
         <link rel="stylesheet" href="{{ asset('assets/src/css/vendors_css.css') }}">
     <!-- Style-->  
@@ -32,8 +32,8 @@ use Carbon\Carbon;
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/js/bootstrap.min.js"></script>
     <style>
         @page {
-            size: A4;
-            margin: 1.5cm;
+            size: A5;
+            margin: 1cm;
         }
         * {
             margin: 0;
@@ -93,7 +93,7 @@ use Carbon\Carbon;
         .border-line {
             width: 100%;
             border-top: 1px solid black; /* Border as the line */
-            margin: 15px 0; /* Space around the line */
+            margin: 8px 0; /* Space around the line */
         }
     </style>
     <body>
@@ -108,8 +108,8 @@ use Carbon\Carbon;
         @endphp --}}
         <div class="row">
             <div class="col-12 d-flex">
-                <img src="{{ asset('assets/images/logo/kukb_logo.png')}}" alt="" height="80">
-                <address>
+                <img src="{{ asset('assets/images/logo/kukb_logo.png')}}" alt="" height="35">
+                <address style="font-size: 8px; line-height: 1.2;">
                     <strong>KOLEJ UNITI KOTA BHARU</strong><br>
                     KAMPUS KIJANG, LOT 1911<br>
 JALAN PANTAI, CAHAYA BULAN<br>
@@ -122,10 +122,36 @@ JALAN PANTAI, CAHAYA BULAN<br>
         <!-- Black Line Divider using Border -->
         <div class="border-line"></div>
 
-        <p>Pelajar seperti berikut hanya dibenarkan mengambil mini transkrip sahaja kerana mempunyai baki tunggakan semasa pengajian di Kolej Uniti:-</p>
+        <p>Pelajar seperti berikut hanya boleh mendapatkan <b>MINI TRANSKRIP</b> sahaja kerana <span style="background-color: #87CEEB; padding: 2px 4px;">masih mempunyai tunggakan kewangan</span> di Kolej Uniti :-</p>
+        
+        <!-- Balance Summary Table -->
+        <div class="col-12 mb-2 mt-2" style="display: flex; justify-content: center;">
+            <table style="border-collapse: collapse; border: 2px solid #000; width: 95%; font-size: 8px;">
+                <thead>
+                    <tr style="background-color: #87CEEB;">
+                        <th style="border: 1px solid #000; padding: 4px; text-align: center; font-weight: bold;">Yuran Semasa</th>
+                        <th style="border: 1px solid #000; padding: 4px; text-align: center; font-weight: bold;">Pembiayaan Khas</th>
+                        <th style="border: 1px solid #000; padding: 4px; text-align: center; font-weight: bold;">Denda / Saman</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: #87CEEB;">
+                        <td style="border: 1px solid #000; padding: 4px; text-align: center; font-weight: bold;">RM</td>
+                        <td style="border: 1px solid #000; padding: 4px; text-align: center; font-weight: bold;">RM</td>
+                        <td style="border: 1px solid #000; padding: 4px; text-align: center; font-weight: bold;">RM</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 4px; text-align: center;">{{ number_format($data['current_balance'], 2) }}</td>
+                        <td style="border: 1px solid #000; padding: 4px; text-align: center;">{{ number_format($data['pk_balance'], 2) }}</td>
+                        <td style="border: 1px solid #000; padding: 4px; text-align: center;">{{ number_format($data['fine'], 2) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
         <div class="col-12 mb-1 mt-1">  
-            <div style="border: 1px solid white; padding: 10px;">
-                <table>
+            <div style="border: 1px solid white; padding: 6px;">
+                <table style="font-size: 8px; line-height: 1.3;">
                     <tr>
                         <td>Nama</td>
                         <td>&nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;&nbsp;&nbsp;&nbsp;<b>{{ $data['student']->name }}</b></td>
@@ -145,12 +171,12 @@ JALAN PANTAI, CAHAYA BULAN<br>
                 </table>
             </div> 
         </div>
-        <p>Pelajar boleh membuat tuntutan salinan transkrip bermula pada tarikh 21/10/2024 di Pejabat Pentadbiran Kolej Uniti dengan Pegawai Hal Akademik (Cik Suriya) atau permohonan melalui emel di suriya@uniti.edu.my</p>
+        <p>Tarikh tuntutan adalah pada <b>12/10/2026</b> dan melalui emel <b>saline.ismail@kukb.edu.my</b></p>
         <br>
         {{-- <p style="text-align: center;"><b>[THIS IS A COMPUTER GENERATED AND DOES NOT REQUIRE SIGNATURE]</b></p> --}}
         <p>Dikeluarkan oleh:</p>
         <br>
-        <p><b>MOHAMAD MUSLIHUDDIN BIN MUSTAPHA</b><br>
+        <p>(<b>MOHAMAD MUSLIHUDDIN BIN MUSTAPHA</b>)<br>
         <p>Pegawai Operasi (Kewangan Pelajar)</p>
         <b>KOLEJ UNITI SDN BHD</b></p><br>
     </body>
