@@ -2992,7 +2992,7 @@ class LecturerController extends Controller
                     ->where('quizid', $qz->quizid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $quizavg[$ky][$key] = number_format((float)$quizarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $quizavg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$quizarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $quizmax[$ky][$key] = $quizarray->max('final_mark');
 
@@ -3025,7 +3025,7 @@ class LecturerController extends Controller
                     ->where('testid', $qz->testid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $testavg[$ky][$key] = number_format((float)$testarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $testavg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$testarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $testmax[$ky][$key] = $testarray->max('final_mark');
 
@@ -3057,7 +3057,7 @@ class LecturerController extends Controller
                     ->where('testid', $qz->testid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $test2avg[$ky][$key] = number_format((float)$test2array->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $test2avg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$test2array->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $test2max[$ky][$key] = $test2array->max('final_mark');
 
@@ -3089,7 +3089,7 @@ class LecturerController extends Controller
                     ->where('assignid', $qz->assignid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $assignavg[$ky][$key] = number_format((float)$assignarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $assignavg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$assignarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $assignmax[$ky][$key] = $assignarray->max('final_mark');
 
@@ -3121,7 +3121,7 @@ class LecturerController extends Controller
                     ->where('extraid', $qz->extraid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $extraavg[$ky][$key] = number_format((float)$extraarray->sum('tblclassstudentextra.total_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $extraavg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$extraarray->sum('tblclassstudentextra.total_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $extramax[$ky][$key] = $extraarray->max('tblclassstudentextra.total_mark');
 
@@ -3153,7 +3153,7 @@ class LecturerController extends Controller
                     ->where('practicalid', $qz->practicalid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $practicalavg[$ky][$key] = number_format((float)$practicalarray->sum('tblclassstudentpractical.final_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $practicalavg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$practicalarray->sum('tblclassstudentpractical.final_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $practicalmax[$ky][$key] = $practicalarray->max('tblclassstudentpractical.final_mark');
 
@@ -3185,7 +3185,7 @@ class LecturerController extends Controller
                     ->where('otherid', $qz->otherid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $otheravg[$ky][$key] = number_format((float)$otherarray->sum('tblclassstudentother.total_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $otheravg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$otherarray->sum('tblclassstudentother.total_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $othermax[$ky][$key] = $otherarray->max('tblclassstudentother.total_mark');
 
@@ -3217,7 +3217,7 @@ class LecturerController extends Controller
                     ->where('midtermid', $qz->midtermid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $midtermavg[$ky][$key] = number_format((float)$midtermarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $midtermavg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$midtermarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $midtermmax[$ky][$key] = $midtermarray->max('final_mark');
 
@@ -3249,7 +3249,7 @@ class LecturerController extends Controller
                     ->where('finalid', $qz->finalid)
                     ->whereIn('userid', $collection->pluck('ic'));
 
-                $finalavg[$ky][$key] = number_format((float)$finalarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '');
+                $finalavg[$ky][$key] = count($collection->pluck('ic')) > 0 ? number_format((float)$finalarray->sum('final_mark') / count($collection->pluck('ic')), 2, '.', '') : '0.00';
 
                 $finalmax[$ky][$key] = $finalarray->max('final_mark');
 
@@ -3813,25 +3813,27 @@ class LecturerController extends Controller
                     ]);
             }
 
-            $quizavgoverall = number_format((float)$quizcollection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $studentCount = count($collection->pluck('ic'));
 
-            $testavgoverall = number_format((float)$testcollection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $quizavgoverall = $studentCount > 0 ? number_format((float)$quizcollection->sum() / $studentCount, 2, '.', '') : '0.00';
 
-            $test2avgoverall = number_format((float)$test2collection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $testavgoverall = $studentCount > 0 ? number_format((float)$testcollection->sum() / $studentCount, 2, '.', '') : '0.00';
 
-            $assignavgoverall = number_format((float)$assigncollection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $test2avgoverall = $studentCount > 0 ? number_format((float)$test2collection->sum() / $studentCount, 2, '.', '') : '0.00';
 
-            $extraavgoverall = number_format((float)$extracollection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $assignavgoverall = $studentCount > 0 ? number_format((float)$assigncollection->sum() / $studentCount, 2, '.', '') : '0.00';
 
-            $practicalavgoverall = number_format((float)$practicalcollection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $extraavgoverall = $studentCount > 0 ? number_format((float)$extracollection->sum() / $studentCount, 2, '.', '') : '0.00';
 
-            $otheravgoverall = number_format((float)$othercollection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $practicalavgoverall = $studentCount > 0 ? number_format((float)$practicalcollection->sum() / $studentCount, 2, '.', '') : '0.00';
 
-            $midtermavgoverall = number_format((float)$midtermcollection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $otheravgoverall = $studentCount > 0 ? number_format((float)$othercollection->sum() / $studentCount, 2, '.', '') : '0.00';
 
-            $finalavgoverall = number_format((float)$finalcollection->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $midtermavgoverall = $studentCount > 0 ? number_format((float)$midtermcollection->sum() / $studentCount, 2, '.', '') : '0.00';
 
-            $avgoverall = number_format((float)$collectionall->sum() / count($collection->pluck('ic')), 2, '.', '');
+            $finalavgoverall = $studentCount > 0 ? number_format((float)$finalcollection->sum() / $studentCount, 2, '.', '') : '0.00';
+
+            $avgoverall = $studentCount > 0 ? number_format((float)$collectionall->sum() / $studentCount, 2, '.', '') : '0.00';
         }
 
 
