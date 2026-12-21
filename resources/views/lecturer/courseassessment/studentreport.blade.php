@@ -1319,7 +1319,7 @@
                                   @endif
 
                                   <td>
-                                    {{ max($overallall[$ky]) }}%
+                                    {{ !empty($overallall[$ky]) ? max($overallall[$ky]) : 0 }}%
                                   </td>
                                   <td>
                                     
@@ -1600,7 +1600,7 @@
                                   @endif
 
                                   <td>
-                                    {{ min($overallall[$ky]) }}%
+                                    {{ !empty($overallall[$ky]) ? min($overallall[$ky]) : 0 }}%
                                   </td>
                                   <td>
 
