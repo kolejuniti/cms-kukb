@@ -3259,6 +3259,15 @@ class LecturerController extends Controller
             //////////////////////////////////////////////////////////////////////////////////////////
 
             foreach ($students[$ky] as $keys => $std) {
+                $overallquiz[$ky][$keys] = 0;
+                $overalltest[$ky][$keys] = 0;
+                $overalltest2[$ky][$keys] = 0;
+                $overallassign[$ky][$keys] = 0;
+                $overallextra[$ky][$keys] = 0;
+                $overallpractical[$ky][$keys] = 0;
+                $overallother[$ky][$keys] = 0;
+                $overallmidterm[$ky][$keys] = 0;
+                $overallfinal[$ky][$keys] = 0;
 
                 // QUIZ
 
@@ -5442,6 +5451,15 @@ class LecturerController extends Controller
             //////////////////////////////////////////////////////////////////////////////////////////
 
             foreach ($students[$ky] as $keys => $std) {
+                $overallquiz[$ky][$keys] = 0;
+                $overalltest[$ky][$keys] = 0;
+                $overalltest2[$ky][$keys] = 0;
+                $overallassign[$ky][$keys] = 0;
+                $overallextra[$ky][$keys] = 0;
+                $overallpractical[$ky][$keys] = 0;
+                $overallother[$ky][$keys] = 0;
+                $overallmidterm[$ky][$keys] = 0;
+                $overallfinal[$ky][$keys] = 0;
 
                 // QUIZ
 
