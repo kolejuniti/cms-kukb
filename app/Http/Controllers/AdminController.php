@@ -1075,7 +1075,8 @@ class AdminController extends Controller
                             ['tblclassextra.classid',$id],
                             ['tblclassextra.sessionid', Session::get('SessionID')],
                             ['tblclassextra_group.groupname', $grp->group_name],
-                            ['tblclassextra.status', '!=', 3]
+                            ['tblclassextra.status', '!=', 3],
+                            ['tblclassextra.addby', $user->ic]
                         ]);
 
                 $extra[] = $extras->get();
@@ -1108,7 +1109,8 @@ class AdminController extends Controller
                             ['tblclassother.classid',$id],
                             ['tblclassother.sessionid', Session::get('SessionID')],
                             ['tblclassother_group.groupname', $grp->group_name],
-                            ['tblclassother.status', '!=', 3]
+                            ['tblclassother.status', '!=', 3],
+                            ['tblclassother.addby', $user->ic]
                         ]);
 
                 $other[] = $others->get();
@@ -1440,7 +1442,8 @@ class AdminController extends Controller
                         ['tblclassextra.classid',$id],
                         ['tblclassextra.sessionid', Session::get('SessionID')],
                         ['tblclassextra_group.groupname', $grp->group_name],
-                        ['tblclassextra.status', '!=', 3]
+                        ['tblclassextra.status', '!=', 3],
+                        ['tblclassextra.addby', $user->ic]
                     ])->exists()){
                         if($percentextra != null)
                         {
