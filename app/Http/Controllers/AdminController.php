@@ -1071,13 +1071,15 @@ class AdminController extends Controller
 
                 $extras = DB::table('tblclassextra')
                         ->join('tblclassextra_group', 'tblclassextra.id', 'tblclassextra_group.extraid')
+                        ->leftJoin('tblextra_title', 'tblclassextra.title', 'tblextra_title.id')
                         ->where([
                             ['tblclassextra.classid',$id],
                             ['tblclassextra.sessionid', Session::get('SessionID')],
                             ['tblclassextra_group.groupname', $grp->group_name],
                             ['tblclassextra.status', '!=', 3],
                             ['tblclassextra.addby', $user->ic]
-                        ]);
+                        ])
+                        ->select('tblclassextra.*', 'tblclassextra_group.extraid', DB::raw('COALESCE(tblextra_title.name, tblclassextra.title) as title'));
 
                 $extra[] = $extras->get();
 
