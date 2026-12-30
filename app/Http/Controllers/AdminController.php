@@ -1107,13 +1107,15 @@ class AdminController extends Controller
 
                 $others = DB::table('tblclassother')
                         ->join('tblclassother_group', 'tblclassother.id', 'tblclassother_group.otherid')
+                        ->leftJoin('tblextra_title', 'tblclassother.title', 'tblextra_title.id')
                         ->where([
                             ['tblclassother.classid',$id],
                             ['tblclassother.sessionid', Session::get('SessionID')],
                             ['tblclassother_group.groupname', $grp->group_name],
                             ['tblclassother.status', '!=', 3],
                             ['tblclassother.addby', $user->ic]
-                        ]);
+                        ])
+                        ->select('tblclassother.*', 'tblclassother_group.otherid', DB::raw('COALESCE(tblextra_title.name, tblclassother.title) as title'));
 
                 $other[] = $others->get();
 
