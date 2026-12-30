@@ -942,7 +942,8 @@ class AdminController extends Controller
                             ['tblclassquiz.classid',$id],
                             ['tblclassquiz.sessionid', Session::get('SessionID')],
                             ['tblclassquiz_group.groupname', $grp->group_name],
-                            ['tblclassquiz.status', '!=', 3]
+                            ['tblclassquiz.status', '!=', 3],
+                            ['tblclassquiz.addby', $user->ic]
                         ]);
 
                 $quiz[] = $quizs->get();
@@ -976,7 +977,8 @@ class AdminController extends Controller
                             ['tblclasstest.classid',$id],
                             ['tblclasstest.sessionid', Session::get('SessionID')],
                             ['tblclasstest_group.groupname', $grp->group_name],
-                            ['tblclasstest.status', '!=', 3]
+                            ['tblclasstest.status', '!=', 3],
+                            ['tblclasstest.addby', $user->ic]
                         ]);
 
                 $test[] = $tests->get();
@@ -1009,7 +1011,8 @@ class AdminController extends Controller
                             ['tblclasstest2.classid',$id],
                             ['tblclasstest2.sessionid', Session::get('SessionID')],
                             ['tblclasstest2_group.groupname', $grp->group_name],
-                            ['tblclasstest2.status', '!=', 3]
+                            ['tblclasstest2.status', '!=', 3],
+                            ['tblclasstest2.addby', $user->ic]
                         ]);
 
                 $test2[] = $tests2->get();
@@ -1042,7 +1045,8 @@ class AdminController extends Controller
                             ['tblclassassign.classid',$id],
                             ['tblclassassign.sessionid', Session::get('SessionID')],
                             ['tblclassassign_group.groupname', $grp->group_name],
-                            ['tblclassassign.status', '!=', 3]
+                            ['tblclassassign.status', '!=', 3],
+                            ['tblclassassign.addby', $user->ic]
                         ]);
 
                 $assign[] = $assigns->get();
@@ -1147,7 +1151,8 @@ class AdminController extends Controller
                             ['tblclassmidterm.classid',$id],
                             ['tblclassmidterm.sessionid', Session::get('SessionID')],
                             ['tblclassmidterm_group.groupname', $grp->group_name],
-                            ['tblclassmidterm.status', '!=', 3]
+                            ['tblclassmidterm.status', '!=', 3],
+                            ['tblclassmidterm.addby', $user->ic]
                         ]);
 
                 $midterm[] = $midterms->get();
@@ -1180,7 +1185,8 @@ class AdminController extends Controller
                             ['tblclassfinal.classid',$id],
                             ['tblclassfinal.sessionid', Session::get('SessionID')],
                             ['tblclassfinal_group.groupname', $grp->group_name],
-                            ['tblclassfinal.status', '!=', 3]
+                            ['tblclassfinal.status', '!=', 3],
+                            ['tblclassfinal.addby', $user->ic]
                         ]);
 
                 $final[] = $finals->get();
@@ -1233,7 +1239,8 @@ class AdminController extends Controller
                         ['tblclassquiz.classid',$id],
                         ['tblclassquiz.sessionid', Session::get('SessionID')],
                         ['tblclassquiz_group.groupname', $grp->group_name],
-                        ['tblclassquiz.status', '!=', 3]
+                        ['tblclassquiz.status', '!=', 3],
+                        ['tblclassquiz.addby', $user->ic]
                     ])->exists()){
                         if($percentquiz != null)
                         {
@@ -1287,7 +1294,8 @@ class AdminController extends Controller
                         ['tblclasstest.classid',$id],
                         ['tblclasstest.sessionid', Session::get('SessionID')],
                         ['tblclasstest_group.groupname', $grp->group_name],
-                        ['tblclasstest.status', '!=', 3]
+                        ['tblclasstest.status', '!=', 3],
+                        ['tblclasstest.addby', $user->ic]
                     ])->exists()){
                         if($percenttest != null)
                         {
@@ -1340,7 +1348,8 @@ class AdminController extends Controller
                         ['tblclasstest2.classid',$id],
                         ['tblclasstest2.sessionid', Session::get('SessionID')],
                         ['tblclasstest2_group.groupname', $grp->group_name],
-                        ['tblclasstest2.status', '!=', 3]
+                        ['tblclasstest2.status', '!=', 3],
+                        ['tblclasstest2.addby', $user->ic]
                     ])->exists()){
                         if($percenttest2 != null)
                         {
@@ -1393,7 +1402,8 @@ class AdminController extends Controller
                         ['tblclassassign.classid',$id],
                         ['tblclassassign.sessionid', Session::get('SessionID')],
                         ['tblclassassign_group.groupname', $grp->group_name],
-                        ['tblclassassign.status', '!=', 3]
+                        ['tblclassassign.status', '!=', 3],
+                        ['tblclassassign.addby', $user->ic]
                     ])->exists()){
                         if($percentassign != null)
                         {
@@ -1553,7 +1563,8 @@ class AdminController extends Controller
                         ['tblclassmidterm.classid',$id],
                         ['tblclassmidterm.sessionid', Session::get('SessionID')],
                         ['tblclassmidterm_group.groupname', $grp->group_name],
-                        ['tblclassmidterm.status', '!=', 3]
+                        ['tblclassmidterm.status', '!=', 3],
+                        ['tblclassmidterm.addby', $user->ic]
                     ])->exists()){
                         if($percentmidterm != null)
                         {
@@ -1606,7 +1617,8 @@ class AdminController extends Controller
                         ['tblclassfinal.classid',$id],
                         ['tblclassfinal.sessionid', Session::get('SessionID')],
                         ['tblclassfinal_group.groupname', $grp->group_name],
-                        ['tblclassfinal.status', '!=', 3]
+                        ['tblclassfinal.status', '!=', 3],
+                        ['tblclassfinal.addby', $user->ic]
                     ])->exists()){
                         if($percentfinal != null)
                         {
