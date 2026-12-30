@@ -3100,13 +3100,15 @@ class LecturerController extends Controller
 
             $extras = DB::table('tblclassextra')
                 ->join('tblclassextra_group', 'tblclassextra.id', 'tblclassextra_group.extraid')
+                ->leftJoin('tblextra_title', 'tblclassextra.title', 'tblextra_title.id')
                 ->where([
                     ['tblclassextra.classid', request()->id],
                     ['tblclassextra.sessionid', Session::get('SessionID')],
                     ['tblclassextra_group.groupname', $grp->group_name],
                     ['tblclassextra.status', '!=', 3],
                     ['tblclassextra.addby', $user->ic]
-                ]);
+                ])
+                ->select('tblclassextra.*', 'tblclassextra_group.extraid', DB::raw('COALESCE(tblextra_title.name, tblclassextra.title) as title'));
 
             $extra[] = $extras->get();
 
@@ -3164,13 +3166,15 @@ class LecturerController extends Controller
 
             $others = DB::table('tblclassother')
                 ->join('tblclassother_group', 'tblclassother.id', 'tblclassother_group.otherid')
+                ->leftJoin('tblextra_title', 'tblclassother.title', 'tblextra_title.id')
                 ->where([
                     ['tblclassother.classid', request()->id],
                     ['tblclassother.sessionid', Session::get('SessionID')],
                     ['tblclassother_group.groupname', $grp->group_name],
                     ['tblclassother.status', '!=', 3],
                     ['tblclassother.addby', $user->ic]
-                ]);
+                ])
+                ->select('tblclassother.*', 'tblclassother_group.otherid', DB::raw('COALESCE(tblextra_title.name, tblclassother.title) as title'));
 
             $other[] = $others->get();
 
